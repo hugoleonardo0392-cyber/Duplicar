@@ -1,0 +1,61 @@
+-- Serviços
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- CONFIGURAÇÃO DO DONO (nome do usuário)
+local DONO_NOME = "huguinhof005" -- <-- coloque o nome do dono aqui
+local KEY_CORRETA = "DIVINO999"
+
+-- Player local
+local player = Players.LocalPlayer
+if player.Name ~= DONO_NOME then return end -- garante que só o dono roda
+
+-- Evento remoto
+local evento = ReplicatedStorage:WaitForChild("DupBrainrotEvent")
+
+-- GUI para digitar a Key
+local gui = Instance.new("ScreenGui")
+gui.Name = "KeyGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 120)
+frame.Position = UDim2.new(0.5, -150, 0.4, 0)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Parent = gui
+
+local box = Instance.new("TextBox")
+box.Size = UDim2.new(0, 260, 0, 40)
+box.Position = UDim2.new(0, 20, 0, 20)
+box.PlaceholderText = "Digite a KEY"
+box.Text = ""
+box.ClearTextOnFocus = false
+box.TextColor3 = Color3.fromRGB(255,255,255)
+box.BackgroundColor3 = Color3.fromRGB(50,50,50)
+box.BorderSizePixel = 0
+box.Parent = frame
+
+local confirmar = Instance.new("TextButton")
+confirmar.Size = UDim2.new(0, 260, 0, 40)
+confirmar.Position = UDim2.new(0, 20, 0, 70)
+confirmar.Text = "CONFIRMAR"
+confirmar.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+confirmar.TextColor3 = Color3.fromRGB(255,255,255)
+confirmar.BorderSizePixel = 0
+confirmar.Parent = frame
+
+-- Controle
+local liberado = false
+
+-- Confirmar Key
+confirmar.MouseButton1Click:Connect(function()
+	if box.Text == KEY_CORRETA then
+		liberado = true
+		frame.Visible = false
+		-- DUPLICAÇÃO AUTOMÁTICA SEM BOTÃO VISUAL
+		evento:FireServer()
+	else
+		box.Text = "KEY ERRADA"
+	end
+end)
